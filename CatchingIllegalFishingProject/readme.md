@@ -1,6 +1,8 @@
 # Catching Illegal Fishing Project
 
-This project implements a Machine Learning solution to detect **Illegal, Unreported, and Unregulated (IUU) fishing** and animal poaching in restricted marine zones using vessel tracking (AIS) telemetry.
+![Catching Illegal Fishing Banner](Catching-illegal-fishing.webp)
+
+This project implements a Machine Learning solution to detect **Illegal, Unreported, and Unregulated (IUU) fishing** and poaching in restricted marine zones using actual vessel tracking (AIS) telemetry from Global Fishing Watch (GFW).
 
 ---
 
@@ -8,11 +10,11 @@ This project implements a Machine Learning solution to detect **Illegal, Unrepor
 
 The project pipeline is fully implemented inside [illegal_fishing.ipynb](file:///d:/AI-ML%20Project%20Tutorials/TR-103%20Training/CatchingIllegalFishingProject/illegal_fishing.ipynb) and covers the following stages:
 
-1. **AIS Trajectory Simulation**:
-   - Generates realistic movement datasets for 10 distinct vessels (representing Cargo, Tanker, Trawler, and Longliner vessels) over 200 time steps.
-   - Models distinct behaviors: transit vessels passing at high, steady speed; legal fishing vessels looping slowly outside protected areas; and illegal fishing vessels executing low-speed looping maneuvers inside restricted zones.
+1. **Vessel Geolocation Data Loading**:
+   - Loads tracking telemetry from the actual GFW dataset (covering Cargo, Tanker, Trawler, and Longliner vessels) from the `dataset/` directory.
+   - Cleans and aligns vessel telemetry chronologically.
 2. **Marine Protected Area (MPA) Modelling**:
-   - Defines a circular restricted zone representing a protected marine sanctuary where commercial fishing is strictly prohibited.
+   - Dynamically positions a circular restricted zone (representing a marine sanctuary) around the active coordinates of fishing vessels, where commercial fishing is prohibited.
 3. **Exploratory Data Analysis (EDA)**:
    - Visualizes vessel positions on a 2D spatial map relative to the circular MPA boundary.
    - Plots KDE distribution of vessel speeds color-coded by behavior class (Transit, Legal Fishing, Suspected Illegal Fishing).
@@ -33,8 +35,10 @@ The project pipeline is fully implemented inside [illegal_fishing.ipynb](file://
 
 ## 📂 Project Directory Structure
 
-*   [illegal_fishing.ipynb](file:///d:/AI-ML%20Project%20Tutorials/TR-103%20Training/CatchingIllegalFishingProject/illegal_fishing.ipynb): Jupyter Notebook carrying out the AIS tracking simulation and Random Forest classification.
+*   [illegal_fishing.ipynb](file:///d:/AI-ML%20Project%20Tutorials/TR-103%20Training/CatchingIllegalFishingProject/illegal_fishing.ipynb): Jupyter Notebook carrying out the GFW tracking analysis and Random Forest classification.
 *   [readme.md](file:///d:/AI-ML%20Project%20Tutorials/TR-103%20Training/CatchingIllegalFishingProject/readme.md): Detailed project documentation.
+*   `Catching-illegal-fishing.webp`: Banner image for the project showing maritime surveillance.
+*   `dataset/`: Subdirectory containing GFW CSV track logs.
 
 ---
 
@@ -54,4 +58,4 @@ pip install pandas numpy matplotlib seaborn scikit-learn
 
 1. Open the notebook [illegal_fishing.ipynb](file:///d:/AI-ML%20Project%20Tutorials/TR-103%20Training/CatchingIllegalFishingProject/illegal_fishing.ipynb) in your Jupyter environment.
 2. Select the python interpreter inside `.venv`.
-3. Run all cells sequentially to run the simulation, train the Random Forest model, and print diagnostic reports.
+3. Run all cells sequentially to load the real tracking dataset, train the Random Forest model, and print diagnostic reports.
