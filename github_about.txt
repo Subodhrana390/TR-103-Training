@@ -1,7 +1,0 @@
-# GitHub Repository Settings
-
-## Description
-🎓 TR-103 3rd Year Training Portfolio at GNDEC Ludhiana. A curated collection of machine learning and data science projects covering Music Genre Classification, Customer Segmentation, NLP Sentiment Analysis, Poaching Detection, and U-Net MRI Bone Segmentation.
-
-## Topics / Tags
-machine-learning, deep-learning, data-science, image-segmentation, u-net, k-means, knn, sentiment-analysis, medical-imaging, python, jupyter-notebook, portfolio, gndec
