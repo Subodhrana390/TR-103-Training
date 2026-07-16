@@ -29,11 +29,7 @@ The classification workflow consists of:
 Ensure you have **Python 3.8+** installed.
 
 ### 2. Install Dependencies
-Run the installation script:
-```bash
-python requirement.py
-```
-Or use the standard command:
+use the standard command:
 ```bash
 pip install -r requirements.txt
 ```
